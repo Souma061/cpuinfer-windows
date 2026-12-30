@@ -1,0 +1,11 @@
+{
+    "cmake.generator": "Ninja",
+    "cmake.parallelJobs": 4,
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--compile-commands-dir=build",
+        "--query-driver=C:/Users/User/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/g++.exe,C:/Users/User/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/gcc.exe"
+    ],
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+}
