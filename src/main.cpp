@@ -99,6 +99,9 @@ int wmain(int argc, wchar_t *argv[]) {
 
     const float epsilon = file.GetFloat(
         architecture + ".attention.layer_norm_rms_epsilon", -1.0f);
+    const auto q_weight = file.RequireTensor("blk.0.attn_q.weight");
+    const auto k_weight = file.RequireTensor("blk.0.attn_k.weight");
+    const auto v_weight = file.RequireTensor("blk.0.attn_v.weight");
 
     for (const auto id : tokens) {
       const auto embedding =
@@ -109,6 +112,19 @@ int wmain(int argc, wchar_t *argv[]) {
       std::cout << "First normalized values:";
       for (std::size_t i = 0; i < normalized.size() && i < 4; ++i) {
         std::cout << ' ' << normalized[i];
+      }
+      std::cout << '\n';
+      const auto query = cpuinfer::MatVecF32(q_weight, normalized);
+      const auto key = cpuinfer::MatVecF32(k_weight, normalized);
+      const auto value = cpuinfer::MatVecF32(v_weight, normalized);
+
+      std::cout << "Token " << id << " Q size: " << query.size()
+                << " K size: " << key.size() << " V size: " << value.size()
+                << '\n';
+
+      std::cout << "First Q values:";
+      for (std::size_t i = 0; i < query.size() && i < 4; ++i) {
+        std::cout << ' ' << query[i];
       }
       std::cout << '\n';
 
